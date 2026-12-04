@@ -239,7 +239,22 @@ ul {
 
 /* ---------- 7. ABOUT ---------- */
 .about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
   background: var(--navy-800);
+}
+
+.about-portrait {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 42%;
+  border: 2px solid var(--gold);
+  box-shadow: 6px 6px 0 var(--gold-dark);
 }
 
 .about-text {
@@ -663,6 +678,14 @@ ul {
 
 /* ---------- 12. RESPONSIVE ---------- */
 @media (max-width: 760px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-portrait {
+    justify-self: center;
+  }
+
   .navbar {
     height: auto;
     flex-direction: column;
